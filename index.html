@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Find The Missing Letter | Psychological Assessment</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         :root {
@@ -38,16 +38,13 @@
             z-index: -10;
         }
 
-        /* Subtle Geometric Grid */
         .minimal-grid {
-            background-image: 
-                radial-gradient(var(--text-muted) 0.5px, transparent 0.5px);
+            background-image: radial-gradient(var(--text-muted) 0.5px, transparent 0.5px);
             background-size: 32px 32px;
             opacity: 0.06;
             z-index: -4;
         }
 
-        /* Soft Gradient Mesh & Blobs */
         .ambient-blobs {
             z-index: -5;
             filter: blur(100px);
@@ -71,7 +68,7 @@
         }
 
         /* ----------------------------------
-           GLASSMORPHISM UI (PREMIUM SAAS)
+           GLASSMORPHISM UI
            ---------------------------------- */
         .glass-panel {
             background: var(--surface);
@@ -84,14 +81,6 @@
                 0 25px 50px -12px rgba(0, 0, 0, 0.05),
                 inset 0 0 0 1px rgba(255, 255, 255, 0.5);
             transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
-        }
-
-        .glass-panel:hover {
-            box-shadow: 
-                0 10px 20px -2px rgba(0, 0, 0, 0.03),
-                0 20px 40px -4px rgba(0, 0, 0, 0.04),
-                0 30px 60px -12px rgba(167, 199, 231, 0.15),
-                inset 0 0 0 1px rgba(255, 255, 255, 0.8);
         }
 
         .screen {
@@ -121,7 +110,6 @@
             border: 1px solid #E5E7EB;
             color: var(--text-main);
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
         }
         
         .btn-minimal:hover {
@@ -150,7 +138,6 @@
             border: 2px solid #E5E7EB;
             color: var(--text-main);
             transition: all 0.3s ease;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.01);
         }
         
         .input-minimal:focus {
@@ -186,11 +173,130 @@
             100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) var(--mirror); }
         }
 
-        /* Loading Spinner */
         .spinner-soft {
             border-color: #E5E7EB;
             border-top-color: var(--pastel-blue);
             border-right-color: var(--pastel-mint);
+        }
+
+        /* ----------------------------------
+           RESULT CARD SYSTEM (NEW)
+           ---------------------------------- */
+        .result-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: cardReveal 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        @keyframes cardReveal {
+            0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Floating Animation */
+        .animate-float {
+            animation: elegantFloat 6s ease-in-out infinite;
+        }
+        @keyframes elegantFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* The Card Frame */
+        .trading-card {
+            position: relative;
+            width: 100%;
+            max-width: 360px;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 50px -10px rgba(167, 199, 231, 0.4),
+                inset 0 0 0 2px rgba(255, 255, 255, 0.8),
+                inset 0 0 20px rgba(255, 255, 255, 0.5);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            transform-style: preserve-3d;
+        }
+
+        .trading-card:hover {
+            transform: translateY(-5px) rotateX(2deg) rotateY(-2deg);
+            box-shadow: 
+                0 30px 60px -12px rgba(150, 221, 153, 0.4),
+                inset 0 0 0 2px rgba(255, 255, 255, 1),
+                inset 0 0 20px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Hologram Shine Effect */
+        .card-shimmer {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            background: linear-gradient(
+                105deg,
+                transparent 20%,
+                rgba(255, 255, 255, 0.6) 25%,
+                transparent 30%
+            );
+            background-size: 200% 200%;
+            animation: glassShine 4s infinite linear;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+
+        @keyframes glassShine {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Image Area */
+        .card-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.6);
+            background-color: #e2e8f0;
+        }
+
+        .card-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .trading-card:hover .card-image-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .card-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(255,255,255,0.9) 0%, transparent 40%);
+        }
+
+        /* Content Area */
+        .card-content {
+            padding: 1.75rem;
+            position: relative;
+            background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.8) 100%);
+        }
+
+        /* Skill Pills */
+        .skill-pill {
+            background: rgba(150, 221, 153, 0.15);
+            color: #2E7D32;
+            border: 1px solid rgba(150, 221, 153, 0.4);
+            box-shadow: 0 2px 4px rgba(150, 221, 153, 0.1);
+            transition: all 0.3s ease;
+        }
+        .skill-pill:hover {
+            background: rgba(150, 221, 153, 0.25);
+            transform: translateY(-1px);
         }
 
         /* Mobile Adjustments */
@@ -201,10 +307,10 @@
         }
         
         @media (max-width: 380px) {
-            /* Targeting iPhone SE size */
             h1.text-4xl { font-size: 1.8rem; line-height: 2.2rem; }
             .glass-panel { padding: 1.25rem; }
-            .text-5xl { font-size: 2.5rem; }
+            .trading-card { max-width: 300px; }
+            .card-image-wrapper { height: 200px; }
         }
 
         /* Scrollbar */
@@ -277,11 +383,10 @@
 
     <!-- Game Screen -->
     <div id="screen-game" class="screen">
-        <div id="game-board" class="w-full flex-grow relative overflow-hidden"></div>
+        <div id="game-board" class="w-full flex-grow relative overflow-hidden grid grid-cols-5 grid-rows-5 p-2 md:p-6 gap-1 md:gap-4"></div>
         
         <div id="ui-layer" class="w-full p-4 md:p-6 flex justify-center bg-gradient-to-t from-white/80 via-white/40 to-transparent z-20 pb-8 md:pb-10">
             <div class="glass-panel px-6 py-5 md:px-8 md:py-6 rounded-3xl flex flex-col items-center w-full max-w-md">
-                <!-- HUD Timer -->
                 <div class="relative w-full text-center mb-5">
                     <div class="text-gray-800 text-4xl md:text-5xl font-bold tracking-tight bg-white/60 inline-block px-6 py-2 rounded-2xl border border-gray-200/50 shadow-sm" id="timer-display">0.000<span class="text-lg md:text-xl text-gray-400 ml-1 font-medium">s</span></div>
                 </div>
@@ -306,64 +411,57 @@
         <div class="glass-panel p-10 md:p-12 rounded-3xl flex flex-col items-center relative overflow-hidden shadow-xl">
             <div class="w-16 h-16 md:w-20 md:h-20 border-4 spinner-soft rounded-full animate-spin mb-6 relative z-10"></div>
             <h2 class="text-xl md:text-2xl font-bold tracking-tight text-gray-800 relative z-10 mb-2">กำลังประมวลผล</h2>
-            <p class="text-gray-500 text-xs md:text-sm font-medium tracking-wide">การวิเคราะห์โปรไฟล์ทางปัญญา</p>
+            <p class="text-gray-500 text-xs md:text-sm font-medium tracking-wide">กำลังประมวลผลอาชีพของคุณ</p>
         </div>
     </div>
 
-    <!-- Result Screen -->
+    <!-- Result Screen (NEW CARD SYSTEM) -->
     <div id="screen-result" class="screen p-4 overflow-y-auto pt-8 md:pt-10 pb-8">
-        <div class="glass-panel rounded-3xl w-full max-w-3xl mx-auto shadow-2xl transform transition-all duration-1000 translate-y-4 opacity-0 border-white/80" id="result-card-anim">
+        <div class="result-container" id="result-card-anim">
             
-            <div class="bg-white/40 p-6 md:p-8 text-center border-b border-gray-100 relative overflow-hidden rounded-t-3xl">
-                <h2 class="text-xs uppercase tracking-[0.2em] text-gray-500 mb-3 font-semibold relative z-10">การประเมินเสร็จสิ้น</h2>
-                <div id="result-status-title" class="text-3xl md:text-4xl font-extrabold text-gray-800 relative z-10 tracking-tight">พบเป้าหมาย</div>
-            </div>
-            
-            <div class="p-6 md:p-10 bg-white/60 rounded-b-3xl">
-                <!-- Stats Grid -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5 mb-10">
-                    <div class="bg-white p-4 md:p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
-                        <p class="text-[10px] md:text-xs uppercase text-gray-400 mb-2 font-semibold">เวลาที่ใช้</p>
-                        <p id="res-time" class="text-2xl md:text-3xl font-bold text-gray-800">0.00s</p>
-                    </div>
-                    <div class="bg-white p-4 md:p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
-                        <p class="text-[10px] md:text-xs uppercase text-gray-400 mb-2 font-semibold">เป้าหมาย</p>
-                        <p id="res-missing" class="text-2xl md:text-3xl font-bold text-gray-800">?</p>
-                    </div>
-                    <div class="bg-white p-4 md:p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
-                        <p class="text-[10px] md:text-xs uppercase text-gray-400 mb-2 font-semibold">คำตอบของคุณ</p>
-                        <p id="res-answer" class="text-2xl md:text-3xl font-bold text-gray-800">?</p>
-                    </div>
-                    <div class="bg-white p-4 md:p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
-                        <p class="text-[10px] md:text-xs uppercase text-gray-400 mb-2 font-semibold relative z-10">กลุ่มประสิทธิภาพ</p>
-                        <p id="res-group" class="text-2xl md:text-3xl font-bold text-[#A7C7E7] relative z-10">#</p>
-                    </div>
+            <!-- Time Display (Minimal Premium) -->
+            <div class="text-center mb-8 glass-panel px-8 py-5 rounded-3xl animate-float">
+                <p class="text-[11px] md:text-xs uppercase text-gray-400 font-bold tracking-[0.2em] mb-1">เวลาที่ใช้ทั้งหมด</p>
+                <div class="flex items-end justify-center gap-1">
+                    <p class="text-4xl md:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-br from-[#A7C7E7] to-[#8FBCE0] drop-shadow-sm" id="res-time-val">0.00</p>
+                    <p class="text-sm md:text-base font-semibold text-gray-400 mb-1">วินาที</p>
                 </div>
+            </div>
 
-                <!-- Occupation Section -->
-                <div id="occupation-container" class="relative bg-gradient-to-br from-blue-50/50 to-emerald-50/50 rounded-2xl p-6 md:p-8 border border-white shadow-sm overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-6 opacity-[0.03] group-hover:opacity-[0.06] transition-opacity duration-1000">
-                        <svg class="w-32 h-32 md:w-48 md:h-48 text-[#A7C7E7]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>
+            <!-- Career Power Card (Anime/RPG Style) -->
+            <div class="trading-card animate-float group mx-auto">
+                <div class="card-shimmer"></div>
+                
+                <!-- Image Header -->
+                <div class="card-image-wrapper">
+                    <!-- Placeholder Loading Color if image is slow -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-100 to-emerald-100 animate-pulse -z-10"></div>
+                    <img id="res-image" src="" alt="Occupation Cover">
+                    <div class="card-image-overlay"></div>
+                </div>
+                
+                <!-- Info Footer -->
+                <div class="card-content relative z-10">
+                    <div class="flex items-center mb-2">
+                        <div class="h-1 bg-gradient-to-r from-[#A7C7E7] to-[#96DD99] w-8 mr-3 rounded-full"></div>
+                        <h3 class="text-[10px] uppercase font-bold tracking-widest text-gray-400">อาชีพที่เหมาะกับคุณ</h3>
                     </div>
                     
-                    <div class="relative z-10">
-                        <div class="flex items-center mb-4">
-                            <div class="h-1 bg-gradient-to-r from-[#A7C7E7] to-[#96DD99] w-10 mr-4 rounded-full"></div>
-                            <h3 class="text-xs uppercase font-semibold tracking-wider text-gray-500">โปรไฟล์อาชีพที่เหมาะสม</h3>
-                        </div>
-                        <h4 id="res-occupation" class="text-2xl md:text-3xl font-bold text-gray-800 mb-4 tracking-tight">กำลังวิเคราะห์...</h4>
-                        <p id="res-desc" class="text-gray-600 text-sm md:text-base leading-relaxed mb-6 bg-white/60 p-4 rounded-xl border border-white/80 shadow-sm">กรุณารอสักครู่...</p>
-                        
-                        <div class="flex flex-wrap gap-2 md:gap-3 mt-4" id="res-skills-container"></div>
-                    </div>
-                </div>
-
-                <div class="mt-10 md:mt-12 text-center">
-                    <button onclick="resetGameToStart()" class="btn-minimal px-8 py-3.5 md:px-10 md:py-4 rounded-2xl font-bold text-gray-700 shadow-sm text-sm md:text-base">
-                        ทดสอบอีกครั้ง
-                    </button>
+                    <h4 id="res-occupation" class="text-2xl md:text-3xl font-extrabold text-gray-800 mb-3 tracking-tight leading-tight">...</h4>
+                    <p id="res-desc" class="text-gray-600 text-sm md:text-sm leading-relaxed mb-5 min-h-[3rem]">...</p>
+                    
+                    <!-- Skill Tags -->
+                    <div class="flex flex-wrap gap-2" id="res-skills-container"></div>
                 </div>
             </div>
+
+            <!-- Retry Button -->
+            <div class="mt-10 md:mt-12 text-center w-full">
+                <button onclick="resetGameToStart()" class="btn-minimal px-8 py-3.5 md:px-10 md:py-4 rounded-2xl font-bold text-gray-700 shadow-sm text-sm md:text-base w-full max-w-xs mx-auto">
+                    ทดสอบอีกครั้ง
+                </button>
+            </div>
+            
         </div>
     </div>
 
@@ -372,7 +470,7 @@
         // CONFIGURATION
         // ==================================================
         const CONFIG = {
-            WEB_APP_URL: "https://script.google.com/macros/s/AKfycbyXLHGzO2YVSL_0ZxE2larxR_w65hXf7LfzLCt1Bb8Nka0kkN5rVhjw-K3jqXJ-OYKG/exec"
+            WEB_APP_URL: "https://script.google.com/macros/s/AKfycbyUnMiFr1IE8YtBXy0eyvAC2kdkO73d9wgln13hzeqvULxlTS9QBlbwpSsPnRkWSFWM/exec"
         };
 
         // ==================================================
@@ -446,7 +544,6 @@
             const now = performance.now();
             state.elapsedTime = (now - state.startTime) / 1000;
             
-            // Format timer
             const timeStr = state.elapsedTime.toFixed(3);
             dom.timer.innerHTML = timeStr + '<span class="text-lg md:text-xl text-gray-400 ml-1 font-medium">s</span>';
             
@@ -463,15 +560,11 @@
 
             dom.board.innerHTML = "";
             
-            // ตั้งค่ากระดานให้เป็นตาราง Grid 5x5 ป้องกันตัวอักษรทับกัน
-            dom.board.className = "w-full flex-grow relative overflow-hidden grid grid-cols-5 grid-rows-5 p-2 md:p-6 gap-1 md:gap-4";
-            
-            // Minimal Pastel color palette for letters
             const pastelColors = [
-                { text: '#A7C7E7', shadow: 'rgba(167, 199, 231, 0.4)' }, // Pastel Blue
-                { text: '#96DD99', shadow: 'rgba(150, 221, 153, 0.4)' }, // Pastel Mint
-                { text: '#9CA3AF', shadow: 'rgba(156, 163, 175, 0.2)' }, // Light Gray
-                { text: '#CBD5E1', shadow: 'rgba(203, 213, 225, 0.3)' }  // Slate Gray
+                { text: '#A7C7E7', shadow: 'rgba(167, 199, 231, 0.4)' },
+                { text: '#96DD99', shadow: 'rgba(150, 221, 153, 0.4)' },
+                { text: '#9CA3AF', shadow: 'rgba(156, 163, 175, 0.2)' },
+                { text: '#CBD5E1', shadow: 'rgba(203, 213, 225, 0.3)' } 
             ];
             
             displayLetters.forEach((l) => {
@@ -479,15 +572,13 @@
                 el.textContent = l;
                 el.className = 'letter-entity font-bold uppercase';
                 
-                // Visual properties
-                const size = 2.2; // คงขนาดตัวอักษรให้เท่ากันทั้งหมด
-                const rot = (Math.random() * 60) - 30; // เอียงตัวอักษรซ้ายขวา
-                const isMirrored = Math.random() > 0.85; // โอกาสกลับด้าน 15%
+                const size = 2.2; 
+                const rot = (Math.random() * 60) - 30; 
+                const isMirrored = Math.random() > 0.85; 
                 const opacity = Math.random() * 0.4 + 0.6; 
                 const weight = Math.random() > 0.5 ? '500' : '700'; 
                 const blurAmount = Math.random() > 0.85 ? 'blur(1.5px)' : 'blur(0)'; 
                 
-                // สุ่มระยะขยับภายในช่องของตัวเอง เพื่อให้ดูเป็นธรรมชาติ (ไม่ตรงแหน่วเกินไป)
                 const transX = (Math.random() * 20) - 10;
                 const transY = (Math.random() * 20) - 10;
                 
@@ -504,13 +595,11 @@
                 el.style.textShadow = `0 4px 12px ${colorObj.shadow}`;
                 el.style.filter = blurAmount;
                 
-                // ส่งค่า CSS Variables ไปให้ Animation ควบคุม
                 el.style.setProperty('--rot', `${rot}deg`);
                 el.style.setProperty('--tx', `${transX}px`);
                 el.style.setProperty('--ty', `${transY}px`);
                 el.style.setProperty('--mirror', isMirrored ? 'scaleX(-1)' : '');
                 
-                // นำตัวแปรมาผสมเป็น Animation ให้ลอยอย่างเป็นธรรมชาติ
                 el.style.animation = `elegantGridFloat ${animDuration}s ease-in-out ${animDelay}s infinite`;
                 
                 dom.board.appendChild(el);
@@ -535,10 +624,11 @@
         function processResult(userAnswer) {
             showScreen('loading');
             
-            // Reset Result Card Animation state
+            // Re-trigger animation
             const resultCard = document.getElementById('result-card-anim');
-            resultCard.classList.remove('translate-y-0', 'opacity-100');
-            resultCard.classList.add('translate-y-4', 'opacity-0');
+            resultCard.style.animation = 'none';
+            resultCard.offsetHeight; /* trigger reflow */
+            resultCard.style.animation = null;
 
             const isCorrect = userAnswer === state.missingLetter;
 
@@ -553,24 +643,8 @@
             // กำหนด Group ให้ระบบหลังบ้าน (ถูก = 1-5, ผิด = 6-10)
             state.performanceGroup = isCorrect ? baseGroup : baseGroup + 5;
             
-            // Populate UI Results
-            document.getElementById('res-time').textContent = state.elapsedTime.toFixed(2) + 's';
-            document.getElementById('res-missing').textContent = state.missingLetter;
-            
-            const ansEl = document.getElementById('res-answer');
-            ansEl.textContent = userAnswer;
-            ansEl.className = isCorrect ? 'text-2xl md:text-3xl font-bold text-[#A7C7E7]' : 'text-2xl md:text-3xl font-bold text-rose-400';
-            
-            document.getElementById('res-group').textContent = "กลุ่ม " + baseGroup;
-            
-            const statusTitleEl = document.getElementById('result-status-title');
-            if(isCorrect) {
-                statusTitleEl.textContent = "พบเป้าหมาย";
-                statusTitleEl.className = "text-3xl md:text-4xl font-extrabold text-gray-800 relative z-10 tracking-tight";
-            } else {
-                statusTitleEl.textContent = "พลาดเป้าหมาย";
-                statusTitleEl.className = "text-3xl md:text-4xl font-extrabold text-rose-500 relative z-10 tracking-tight";
-            }
+            // Set Minimal Time Display
+            document.getElementById('res-time-val').textContent = state.elapsedTime.toFixed(2);
 
             const payload = {
                 visitorId: state.visitorId,
@@ -582,8 +656,10 @@
                 userAgent: navigator.userAgent
             };
 
-            document.getElementById('res-occupation').textContent = "กำลังวิเคราะห์...";
-            document.getElementById('res-desc').textContent = "กำลังวิเคราะห์ข้อมูลกับฐานระบบ กรุณารอสักครู่...";
+            // Loading state in card
+            document.getElementById('res-occupation').textContent = "Analyzing...";
+            document.getElementById('res-desc').textContent = "กำลังค้นหารูปแบบอาชีพของคุณ...";
+            document.getElementById('res-image').src = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="; // empty transparent image
             document.getElementById('res-skills-container').innerHTML = '';
 
             // API Call logic
@@ -614,6 +690,12 @@
             document.getElementById('res-occupation').textContent = occupationData.name;
             document.getElementById('res-desc').textContent = occupationData.desc;
             
+            // Handle Image URL mapping
+            const imgEl = document.getElementById('res-image');
+            const defaultImageUrl = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80'; // Beautiful abstract fallback image
+            imgEl.src = occupationData.image ? occupationData.image : defaultImageUrl;
+            
+            // Handle Skills Mapping
             const skillsContainer = document.getElementById('res-skills-container');
             skillsContainer.innerHTML = '';
             
@@ -621,21 +703,14 @@
                 const skills = occupationData.skills.split(',').map(s => s.trim());
                 skills.forEach(skill => {
                     const badge = document.createElement('span');
-                    // Premium minimal pill design
-                    badge.className = 'px-3 py-1.5 bg-[#96DD99]/15 text-[#2E7D32] text-xs font-semibold rounded-full border border-[#96DD99]/40 shadow-sm';
-                    badge.textContent = skill;
+                    // Mint pill design
+                    badge.className = 'skill-pill px-3 py-1 text-[11px] md:text-xs font-bold rounded-2xl';
+                    badge.textContent = ` ${skill} `;
                     skillsContainer.appendChild(badge);
                 });
             }
             
             showScreen('result');
-
-            // Trigger Result Card Entrance Animation Smoothly
-            setTimeout(() => {
-                const resultCard = document.getElementById('result-card-anim');
-                resultCard.classList.remove('translate-y-4', 'opacity-0');
-                resultCard.classList.add('translate-y-0', 'opacity-100');
-            }, 100);
         }
 
         function resetGameToStart() {
@@ -643,48 +718,50 @@
         }
 
         function getFallbackOccupation(group) {
+            // Using aesthetic abstract unsplash images for placeholders
+            const abstractImg1 = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80";
+            const abstractImg2 = "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=600&q=80";
+            
             const fallbacks = {
-                // --- กรณีตอบถูก (กลุ่ม 1-5) ---
                 1: [
-                    { name: "ผู้ควบคุมการจราจรทางอากาศ", desc: "ต้องใช้การประมวลผลทางภาพที่รวดเร็วเป็นพิเศษและการตัดสินใจในเสี้ยววินาที", skills: "สมาธิ, การสังเกต, การจัดการความเครียด" },
-                    { name: "นักบินขับไล่", desc: "ต้องการความตระหนักรู้เชิงพื้นที่เป็นเลิศและเวลาตอบสนองที่รวดเร็ว", skills: "ปฏิกิริยาตอบสนอง, การประมวลผลเชิงพื้นที่" }
+                    { name: "ผู้ควบคุมการจราจรทางอากาศ", desc: "ต้องใช้การประมวลผลทางภาพที่รวดเร็วเป็นพิเศษและการตัดสินใจในเสี้ยววินาที", skills: "สมาธิ, การสังเกต, การจัดการความเครียด", image: abstractImg1 },
+                    { name: "นักบินขับไล่", desc: "ต้องการความตระหนักรู้เชิงพื้นที่เป็นเลิศและเวลาตอบสนองที่รวดเร็ว", skills: "ปฏิกิริยาตอบสนอง, การประมวลผลเชิงพื้นที่", image: abstractImg2 }
                 ],
                 2: [
-                    { name: "นักวิเคราะห์ข้อมูล", desc: "เก่งในการจดจำรูปแบบและความผิดปกติในข้อมูลภาพได้อย่างรวดเร็ว", skills: "ตรรกะ, การวิเคราะห์, การจดจำรูปแบบ" },
-                    { name: "ผู้ตรวจสอบคุณภาพ (QA)", desc: "ความสามารถในการมองเห็นข้อบกพร่องหรือองค์ประกอบที่หายไปในโครงสร้างที่ซับซ้อน", skills: "ความใส่ใจในรายละเอียด, ความสม่ำเสมอ" }
+                    { name: "นักวิเคราะห์ข้อมูล", desc: "เก่งในการจดจำรูปแบบและความผิดปกติในข้อมูลภาพได้อย่างรวดเร็ว", skills: "ตรรกะ, การวิเคราะห์, การจดจำรูปแบบ", image: abstractImg1 },
+                    { name: "ผู้ตรวจสอบคุณภาพ (QA)", desc: "ความสามารถในการมองเห็นข้อบกพร่องหรือองค์ประกอบที่หายไปในโครงสร้างที่ซับซ้อน", skills: "ความใส่ใจในรายละเอียด, ความสม่ำเสมอ", image: abstractImg2 }
                 ],
                 3: [
-                    { name: "นักวิจัยประสบการณ์ผู้ใช้ (UX)", desc: "การสังเกตอย่างระมัดระวังและเป็นระบบ ใช้เวลาเพื่อให้มั่นใจในความถูกต้องมากกว่าความเร็ว", skills: "ความเห็นอกเห็นใจ, การสังเกตอย่างเป็นระบบ" },
-                    { name: "นักจดหมายเหตุ", desc: "มุ่งเน้นรายละเอียดและให้ความสำคัญกับความถี่ถ้วน", skills: "การจัดระเบียบ, ความอดทน" }
+                    { name: "นักวิจัยประสบการณ์ผู้ใช้ (UX)", desc: "การสังเกตอย่างระมัดระวังและเป็นระบบ ใช้เวลาเพื่อให้มั่นใจในความถูกต้องมากกว่าความเร็ว", skills: "ความเห็นอกเห็นใจ, การสังเกตอย่างเป็นระบบ", image: abstractImg1 },
+                    { name: "นักจดหมายเหตุ", desc: "มุ่งเน้นรายละเอียดและให้ความสำคัญกับความถี่ถ้วน", skills: "การจัดระเบียบ, ความอดทน", image: abstractImg2 }
                 ],
                 4: [
-                    { name: "นักเขียนเชิงสร้างสรรค์", desc: "รูปแบบการคิดที่ไตร่ตรอง มุ่งเน้นไปที่ภาพรวมมากกว่าการสแกนอย่างรวดเร็ว", skills: "ความคิดสร้างสรรค์, จินตนาการ, การคิดเชิงลึก" },
-                    { name: "นักปรัชญา", desc: "วิเคราะห์ความหมายที่แฝงอยู่มากกว่าข้อมูลผิวเผิน", skills: "การคิดเชิงวิพากษ์, การวิเคราะห์นามธรรม" }
+                    { name: "นักเขียนเชิงสร้างสรรค์", desc: "รูปแบบการคิดที่ไตร่ตรอง มุ่งเน้นไปที่ภาพรวมมากกว่าการสแกนอย่างรวดเร็ว", skills: "ความคิดสร้างสรรค์, จินตนาการ, การคิดเชิงลึก", image: abstractImg1 },
+                    { name: "นักปรัชญา", desc: "วิเคราะห์ความหมายที่แฝงอยู่มากกว่าข้อมูลผิวเผิน", skills: "การคิดเชิงวิพากษ์, การวิเคราะห์นามธรรม", image: abstractImg2 }
                 ],
                 5: [
-                    { name: "ผู้เชี่ยวชาญด้านการตรวจสอบเชิงลึก", desc: "ให้ความสำคัญกับความถูกต้องแม่นยำสูงสุด แม้จะต้องใช้เวลาในการพิจารณาอย่างถี่ถ้วนเพื่อลดข้อผิดพลาด", skills: "ความรอบคอบ, การวิเคราะห์เชิงลึก, ความอดทนสูง" },
-                    { name: "นักวิจัยเชิงคุณภาพ", desc: "วิเคราะห์ข้อมูลอย่างช้าๆ แต่ละเอียดลออ มองเห็นทุกมิติของข้อมูลที่ซับซ้อน", skills: "การประเมินรอบด้าน, ความรัดกุม, การวางแผน" }
+                    { name: "ผู้เชี่ยวชาญด้านการตรวจสอบเชิงลึก", desc: "ให้ความสำคัญกับความถูกต้องแม่นยำสูงสุด แม้จะต้องใช้เวลาในการพิจารณาอย่างถี่ถ้วนเพื่อลดข้อผิดพลาด", skills: "ความรอบคอบ, การวิเคราะห์เชิงลึก, ความอดทนสูง", image: abstractImg1 },
+                    { name: "นักวิจัยเชิงคุณภาพ", desc: "วิเคราะห์ข้อมูลอย่างช้าๆ แต่ละเอียดลออ มองเห็นทุกมิติของข้อมูลที่ซับซ้อน", skills: "การประเมินรอบด้าน, ความรัดกุม, การวางแผน", image: abstractImg2 }
                 ],
-                // --- กรณีตอบผิด (กลุ่ม 6-10 โดยแบ่งตามช่วงเวลาเดียวกับกลุ่ม 1-5) ---
                 6: [
-                    { name: "ผู้เชี่ยวชาญด้านการรับมือวิกฤต", desc: "ตัดสินใจอย่างรวดเร็วภายใต้ความกดดัน แม้ข้อมูลจะไม่ครบถ้วน กล้าเสี่ยงและพร้อมลุย", skills: "ความกล้าตัดสินใจ, การทำงานเชิงรุก, ความยืดหยุ่น" },
-                    { name: "นักทดสอบระบบ (Stress Tester)", desc: "ชอบท้าทายระบบด้วยความรวดเร็ว มองข้ามกฎเกณฑ์เพื่อดูว่าระบบจะตอบสนองอย่างไร", skills: "การทำงานภายใต้ความกดดัน, ความคิดนอกกรอบ" }
+                    { name: "ผู้เชี่ยวชาญด้านการรับมือวิกฤต", desc: "ตัดสินใจอย่างรวดเร็วภายใต้ความกดดัน แม้ข้อมูลจะไม่ครบถ้วน กล้าเสี่ยงและพร้อมลุย", skills: "ความกล้าตัดสินใจ, การทำงานเชิงรุก, ความยืดหยุ่น", image: abstractImg1 },
+                    { name: "นักทดสอบระบบ (Stress Tester)", desc: "ชอบท้าทายระบบด้วยความรวดเร็ว มองข้ามกฎเกณฑ์เพื่อดูว่าระบบจะตอบสนองอย่างไร", skills: "การทำงานภายใต้ความกดดัน, ความคิดนอกกรอบ", image: abstractImg2 }
                 ],
                 7: [
-                    { name: "นักการตลาดเชิงสร้างสรรค์", desc: "มองเห็นภาพรวมและพร้อมกระโดดข้ามกรอบเดิมๆ ไม่ยึดติดกับความถูกต้องเป๊ะๆ", skills: "ความคิดสร้างสรรค์, การมองภาพรวม, จินตนาการ" },
-                    { name: "ศิลปินแนวนามธรรม", desc: "สนใจความรู้สึกและสุนทรียภาพมากกว่าความถูกต้องเชิงตรรกะ", skills: "ความยืดหยุ่นทางความคิด, การแสดงออก" }
+                    { name: "นักการตลาดเชิงสร้างสรรค์", desc: "มองเห็นภาพรวมและพร้อมกระโดดข้ามกรอบเดิมๆ ไม่ยึดติดกับความถูกต้องเป๊ะๆ", skills: "ความคิดสร้างสรรค์, การมองภาพรวม, จินตนาการ", image: abstractImg1 },
+                    { name: "ศิลปินแนวนามธรรม", desc: "สนใจความรู้สึกและสุนทรียภาพมากกว่าความถูกต้องเชิงตรรกะ", skills: "ความยืดหยุ่นทางความคิด, การแสดงออก", image: abstractImg2 }
                 ],
                 8: [
-                    { name: "นักปรัชญาประยุกต์", desc: "มีกระบวนการคิดที่ซับซ้อนและมักจะตีความข้อมูลในมุมมองที่แตกต่างจากคนทั่วไป", skills: "การวิเคราะห์เชิงนามธรรม, การตั้งคำถาม" },
-                    { name: "นักเขียนนิยายวิทยาศาสตร์", desc: "สร้างสรรค์ความเป็นไปได้ใหม่ๆ จากข้อมูลที่มีอยู่อย่างจำกัด", skills: "จินตนาการ, การเล่าเรื่อง, การเชื่อมโยง" }
+                    { name: "นักปรัชญาประยุกต์", desc: "มีกระบวนการคิดที่ซับซ้อนและมักจะตีความข้อมูลในมุมมองที่แตกต่างจากคนทั่วไป", skills: "การวิเคราะห์เชิงนามธรรม, การตั้งคำถาม", image: abstractImg1 },
+                    { name: "นักเขียนนิยายวิทยาศาสตร์", desc: "สร้างสรรค์ความเป็นไปได้ใหม่ๆ จากข้อมูลที่มีอยู่อย่างจำกัด", skills: "จินตนาการ, การเล่าเรื่อง, การเชื่อมโยง", image: abstractImg2 }
                 ],
                 9: [
-                    { name: "นักวิเคราะห์ทางเลือก", desc: "ค้นหาความหมายที่ซ่อนอยู่ มักประมวลผลตัวเลือกมากมายจนเกิดมุมมองที่แตกต่าง", skills: "การคิดเชิงวิพากษ์, มุมมองที่เป็นเอกลักษณ์" },
-                    { name: "ผู้กำกับศิลป์ (Art Director)", desc: "ใช้เวลาพิจารณาองค์ประกอบและสร้างสรรค์ผลลัพธ์ที่เน้นความรู้สึกมากกว่าความถูกต้อง", skills: "มุมมองทางศิลปะ, การตีความ" }
+                    { name: "นักวิเคราะห์ทางเลือก", desc: "ค้นหาความหมายที่ซ่อนอยู่ มักประมวลผลตัวเลือกมากมายจนเกิดมุมมองที่แตกต่าง", skills: "การคิดเชิงวิพากษ์, มุมมองที่เป็นเอกลักษณ์", image: abstractImg1 },
+                    { name: "ผู้กำกับศิลป์ (Art Director)", desc: "ใช้เวลาพิจารณาองค์ประกอบและสร้างสรรค์ผลลัพธ์ที่เน้นความรู้สึกมากกว่าความถูกต้อง", skills: "มุมมองทางศิลปะ, การตีความ", image: abstractImg2 }
                 ],
                 10: [
-                    { name: "นักสำรวจโลกใหม่ (Explorer)", desc: "ปล่อยให้ความคิดล่องลอยอย่างอิสระ ไม่รีบร้อน สร้างผลลัพธ์ที่ไม่สามารถคาดเดาได้", skills: "ความเป็นอิสระ, ความอยากรู้อยากเห็น, สุนทรียภาพ" },
-                    { name: "กวีอิสระ", desc: "ซึมซับบรรยากาศและสภาพแวดล้อมมากกว่าการทำภารกิจให้ลุล่วงตามเป้าหมาย", skills: "ความลึกซึ้งทางอารมณ์, การสะท้อนความคิด" }
+                    { name: "นักสำรวจโลกใหม่ (Explorer)", desc: "ปล่อยให้ความคิดล่องลอยอย่างอิสระ ไม่รีบร้อน สร้างผลลัพธ์ที่ไม่สามารถคาดเดาได้", skills: "ความเป็นอิสระ, ความอยากรู้อยากเห็น, สุนทรียภาพ", image: abstractImg1 },
+                    { name: "กวีอิสระ", desc: "ซึมซับบรรยากาศและสภาพแวดล้อมมากกว่าการทำภารกิจให้ลุล่วงตามเป้าหมาย", skills: "ความลึกซึ้งทางอารมณ์, การสะท้อนความคิด", image: abstractImg2 }
                 ]
             };
             const options = fallbacks[group];
