@@ -5,186 +5,362 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Find The Missing Letter | Psychological Assessment</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0f172a;
-            color: #f8fafc;
-            overflow: hidden; /* Prevent scrolling for app feel */
+        :root {
+            --pastel-blue: #A7C7E7;
+            --pastel-mint: #96DD99;
+            --bg-main: #F8FAFC;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --surface: rgba(255, 255, 255, 0.7);
+            --border-soft: rgba(229, 231, 235, 0.5);
         }
 
-        .glass-card {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow: hidden;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ----------------------------------
+           MINIMAL BACKGROUND EFFECTS
+           ---------------------------------- */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -10;
+        }
+
+        /* Subtle Geometric Grid */
+        .minimal-grid {
+            background-image: 
+                radial-gradient(var(--text-muted) 0.5px, transparent 0.5px);
+            background-size: 32px 32px;
+            opacity: 0.06;
+            z-index: -4;
+        }
+
+        /* Soft Gradient Mesh & Blobs */
+        .ambient-blobs {
+            z-index: -5;
+            filter: blur(100px);
+            opacity: 0.4;
+        }
+        
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            animation: slowFloat 20s ease-in-out infinite alternate;
+        }
+
+        .blob-1 { width: 50vw; height: 50vw; max-width: 600px; max-height: 600px; background: var(--pastel-blue); top: -10%; left: -10%; }
+        .blob-2 { width: 60vw; height: 60vw; max-width: 700px; max-height: 700px; background: var(--pastel-mint); bottom: -20%; right: -10%; animation-delay: -7s; }
+        .blob-3 { width: 40vw; height: 40vw; max-width: 500px; max-height: 500px; background: #E0E7FF; top: 40%; left: 30%; animation-delay: -14s; }
+
+        @keyframes slowFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(5%, 5%) scale(1.05); }
+            100% { transform: translate(-5%, 8%) scale(0.95); }
+        }
+
+        /* ----------------------------------
+           GLASSMORPHISM UI (PREMIUM SAAS)
+           ---------------------------------- */
+        .glass-panel {
+            background: var(--surface);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 
+                0 4px 6px -1px rgba(0, 0, 0, 0.02),
+                0 10px 15px -3px rgba(0, 0, 0, 0.02),
+                0 25px 50px -12px rgba(0, 0, 0, 0.05),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
+        }
+
+        .glass-panel:hover {
+            box-shadow: 
+                0 10px 20px -2px rgba(0, 0, 0, 0.03),
+                0 20px 40px -4px rgba(0, 0, 0, 0.04),
+                0 30px 60px -12px rgba(167, 199, 231, 0.15),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.8);
         }
 
         .screen {
             display: none;
             position: absolute;
             inset: 0;
-            width: 100%;
-            height: 100%;
+            width: 100%; height: 100%;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            animation: fadeIn 0.4s ease-out forwards;
+            z-index: 10;
         }
 
         .screen.active {
             display: flex;
+            animation: screenFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.98); }
-            to { opacity: 1; transform: scale(1); }
+        @keyframes screenFadeIn {
+            0% { opacity: 0; transform: translateY(15px) scale(0.98); filter: blur(4px); }
+            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
         }
 
-        /* Animated abstract background */
-        .bg-pattern {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1;
-            background-image: radial-gradient(circle at 15% 50%, rgba(6, 182, 212, 0.05) 0%, transparent 50%),
-                              radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+        /* Buttons & Inputs */
+        .btn-minimal {
+            background: linear-gradient(135deg, #F9FAFB, #F3F4F6);
+            border: 1px solid #E5E7EB;
+            color: var(--text-main);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        
+        .btn-minimal:hover {
+            background: #FFFFFF;
+            border-color: var(--pastel-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(167, 199, 231, 0.2);
         }
 
-        .input-glow:focus {
-            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
-            border-color: rgba(6, 182, 212, 0.8);
+        .btn-primary {
+            background: linear-gradient(135deg, #A7C7E7, #8FBCE0);
+            color: #FFFFFF;
+            border: none;
+            box-shadow: 0 4px 12px rgba(167, 199, 231, 0.3);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* Custom Scrollbar for results */
-        ::-webkit-scrollbar {
-            width: 8px;
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(167, 199, 231, 0.4);
+            background: linear-gradient(135deg, #B5D2EE, #9AC3E6);
         }
-        ::-webkit-scrollbar-track {
-            background: rgba(15, 23, 42, 0.8);
+
+        .input-minimal {
+            background: #FFFFFF;
+            border: 2px solid #E5E7EB;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.01);
         }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(51, 65, 85, 0.8);
-            border-radius: 4px;
+        
+        .input-minimal:focus {
+            border-color: var(--pastel-blue);
+            box-shadow: 0 0 0 4px rgba(167, 199, 231, 0.2), inset 0 2px 4px rgba(0,0,0,0.01);
+            outline: none;
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(71, 85, 105, 0.8);
+
+        /* ----------------------------------
+           GAME BOARD & LETTERS
+           ---------------------------------- */
+        .letter-entity {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s, opacity 0.6s;
+            will-change: transform;
+            cursor: pointer;
         }
+        
+        .letter-entity:hover {
+            z-index: 50 !important;
+            transform: translate(var(--tx), var(--ty)) scale(1.8) rotate(0deg) !important;
+            filter: blur(0px) !important;
+            opacity: 1 !important;
+        }
+
+        @keyframes elegantGridFloat {
+            0% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) var(--mirror); }
+            50% { transform: translate(var(--tx), calc(var(--ty) - 8px)) rotate(calc(var(--rot) + 2deg)) var(--mirror); }
+            100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) var(--mirror); }
+        }
+
+        /* Loading Spinner */
+        .spinner-soft {
+            border-color: #E5E7EB;
+            border-top-color: var(--pastel-blue);
+            border-right-color: var(--pastel-mint);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .blob-3 { display: none; }
+            .minimal-grid { background-size: 20px 20px; }
+            .glass-panel { padding: 1.5rem; }
+        }
+        
+        @media (max-width: 380px) {
+            /* Targeting iPhone SE size */
+            h1.text-4xl { font-size: 1.8rem; line-height: 2.2rem; }
+            .glass-panel { padding: 1.25rem; }
+            .text-5xl { font-size: 2.5rem; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9CA3AF; }
     </style>
 </head>
-<body class="antialiased h-screen w-screen flex flex-col relative text-slate-100">
+<body class="antialiased h-screen w-screen flex flex-col relative">
 
-    <div class="bg-pattern"></div>
+    <!-- Ambient Background -->
+    <div class="bg-layer bg-main"></div>
+    <div class="bg-layer ambient-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="bg-layer minimal-grid"></div>
 
+    <!-- Intro Screen -->
     <div id="screen-intro" class="screen active p-4">
-        <div class="glass-card rounded-2xl p-8 max-w-md w-full text-center">
-            <h1 class="text-3xl font-bold mb-2 tracking-tight text-white" data-i18n="title">การประเมินทางจิตวิทยา</h1>
-            <p class="text-slate-400 mb-8 text-sm" data-i18n="subtitle">การทดสอบการประมวลผลทางภาพและการสังเกต</p>
+        <div class="glass-panel rounded-3xl p-8 max-w-md w-full text-center">
+            <div class="mb-6 inline-block bg-blue-50 p-4 rounded-2xl shadow-sm border border-blue-100/50 text-[#A7C7E7]">
+                <svg class="w-10 h-10 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold mb-3 tracking-tight text-gray-800">อาชีพไหน ที่ใช่คุณ</h1>
+            <p class="text-gray-500 mb-8 text-sm md:text-base font-medium">อักษรที่หายไป จะเผยอาชีพที่ซ่อนอยู่</p>
             
-            <h2 class="text-xl mb-6 font-semibold" data-i18n="selectProfile">เลือกโปรไฟล์ของคุณเพื่อเริ่มต้น:</h2>
+            <div class="w-full h-px bg-gray-200/60 mb-8"></div>
+
+            <h2 class="text-xs uppercase tracking-wider text-gray-400 mb-5 font-semibold">เลือกโปรไฟล์ของคุณเพื่อเริ่มต้น</h2>
             
-            <div class="grid grid-cols-1 gap-4">
-                <button onclick="setGender('Male')" class="group relative px-6 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-cyan-500 transition-all duration-300">
-                    <span class="text-lg font-medium group-hover:text-cyan-400 transition-colors" data-i18n="btnMale">ชาย</span>
+            <div class="grid grid-cols-1 gap-3">
+                <button onclick="setGender('Male')" class="btn-minimal px-6 py-4 rounded-2xl font-semibold text-lg flex items-center justify-center">
+                    ชาย
                 </button>
-                <button onclick="setGender('Female')" class="group relative px-6 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-cyan-500 transition-all duration-300">
-                    <span class="text-lg font-medium group-hover:text-cyan-400 transition-colors" data-i18n="btnFemale">หญิง</span>
+                <button onclick="setGender('Female')" class="btn-minimal px-6 py-4 rounded-2xl font-semibold text-lg flex items-center justify-center">
+                    หญิง
                 </button>
-                <button onclick="setGender('Unspecified')" class="group relative px-6 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-cyan-500 transition-all duration-300">
-                    <span class="text-lg font-medium group-hover:text-cyan-400 transition-colors" data-i18n="btnUnspec">ไม่ระบุ</span>
+                <button onclick="setGender('Unspecified')" class="px-6 py-3 rounded-2xl font-medium text-sm text-gray-400 hover:text-gray-600 transition-colors mt-2">
+                    ไม่ระบุ
                 </button>
             </div>
         </div>
     </div>
 
+    <!-- Start Screen -->
     <div id="screen-start" class="screen p-4">
-        <div class="glass-card rounded-2xl p-8 max-w-lg w-full text-center">
-            <div class="w-16 h-16 mx-auto bg-cyan-500/20 rounded-full flex items-center justify-center mb-6">
-                <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+        <div class="glass-panel rounded-3xl p-8 max-w-lg w-full text-center">
+            <div class="mb-6 inline-block bg-emerald-50 p-4 rounded-2xl shadow-sm border border-emerald-100/50 text-[#96DD99]">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
             </div>
-            <h2 class="text-3xl font-bold mb-4 text-white" data-i18n="gameTitle">ค้นหาตัวอักษรที่หายไป</h2>
-            <div class="text-slate-300 mb-8 space-y-3 text-left bg-slate-800/50 p-6 rounded-xl border border-slate-700">
-                <p class="flex items-start" data-i18n="rule1"><span class="text-cyan-400 mr-2">1.</span> ตัวอักษร A-Z จะกระจัดกระจาย</p>
-                <p class="flex items-start" data-i18n="rule2"><span class="text-cyan-400 mr-2">2.</span> มีตัวอักษรหายไป <strong class="text-white mx-1">1</strong> ตัว </p>
-                <p class="flex items-start" data-i18n="rule3"><span class="text-cyan-400 mr-2">3.</span> ค้นหาให้เร็วที่สุด</p>
-                <p class="flex items-start" data-i18n="rule4"><span class="text-cyan-400 mr-2">4.</span> พิมพ์ตัวอักษรที่หายไปเพื่อหยุดเวลา</p>
+            
+            <h2 class="text-2xl md:text-3xl font-bold mb-3 text-gray-800 tracking-tight">ค้นหาตัวอักษรที่หายไป</h2>
+            <p class="text-[#A7C7E7] text-sm md:text-base mb-8 font-medium bg-blue-50/50 inline-block px-4 py-1.5 rounded-full border border-blue-100/50">กติกาในการทดสอบ</p>
+            
+            <div class="text-gray-600 mb-10 space-y-5 text-left bg-white/50 p-6 rounded-2xl border border-gray-100 shadow-sm backdrop-blur-sm">
+                <p class="flex items-center font-medium"><span class="w-6 h-6 rounded-full bg-blue-100 text-[#A7C7E7] flex items-center justify-center text-xs mr-4 font-bold">1</span> ตัวอักษร A-Z จะกระจายอยู่บนจอ</p>
+                <p class="flex items-center font-medium"><span class="w-6 h-6 rounded-full bg-emerald-100 text-[#96DD99] flex items-center justify-center text-xs mr-4 font-bold">2</span> จะมีตัวอักษรหายไป 1 ตัว </p>
+                <p class="flex items-center font-medium"><span class="w-6 h-6 rounded-full bg-blue-100 text-[#A7C7E7] flex items-center justify-center text-xs mr-4 font-bold">3</span> ค้นหาให้ไวที่สุด</p>
+                <p class="flex items-center font-medium"><span class="w-6 h-6 rounded-full bg-emerald-100 text-[#96DD99] flex items-center justify-center text-xs mr-4 font-bold">4</span> พิมพ์ตัวอักษรที่หายไปเพื่อหยุดเวลา</p>
             </div>
-            <button onclick="startGame()" class="w-full py-4 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xl shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] transition-all duration-300 transform hover:-translate-y-1" data-i18n="btnStart">
+            
+            <button onclick="startGame()" class="btn-primary w-full py-4 rounded-2xl font-bold text-lg tracking-wide">
                 เริ่มการทดสอบ
             </button>
         </div>
     </div>
 
+    <!-- Game Screen -->
     <div id="screen-game" class="screen">
         <div id="game-board" class="w-full flex-grow relative overflow-hidden"></div>
         
-        <div id="ui-layer" class="w-full p-4 pb-8 flex justify-center bg-gradient-to-t from-slate-900 to-transparent">
-            <div class="glass-card px-6 py-5 rounded-2xl flex flex-col items-center w-full max-w-md border-cyan-500/30">
-                <div class="text-cyan-400 font-mono text-4xl font-bold tracking-wider mb-4 drop-shadow-md" id="timer-display">0.000s</div>
+        <div id="ui-layer" class="w-full p-4 md:p-6 flex justify-center bg-gradient-to-t from-white/80 via-white/40 to-transparent z-20 pb-8 md:pb-10">
+            <div class="glass-panel px-6 py-5 md:px-8 md:py-6 rounded-3xl flex flex-col items-center w-full max-w-md">
+                <!-- HUD Timer -->
+                <div class="relative w-full text-center mb-5">
+                    <div class="text-gray-800 text-4xl md:text-5xl font-bold tracking-tight bg-white/60 inline-block px-6 py-2 rounded-2xl border border-gray-200/50 shadow-sm" id="timer-display">0.000<span class="text-lg md:text-xl text-gray-400 ml-1 font-medium">s</span></div>
+                </div>
                 
                 <div class="flex w-full space-x-3">
-                    <input type="text" id="answer-input" maxlength="1" autocomplete="off" placeholder="?" 
-                           class="w-full bg-slate-900 border-2 border-slate-600 text-white text-center text-3xl font-bold rounded-xl py-2 outline-none input-glow uppercase transition-all"
-                           oninput="this.value = this.value.replace(/[^A-Za-z]/g, '').toUpperCase()">
-                    <button onclick="submitAnswer()" id="confirm-btn" class="bg-cyan-600 hover:bg-cyan-500 text-white font-bold px-6 rounded-xl transition-colors" data-i18n="btnConfirm">
+                    <div class="relative w-full">
+                        <input type="text" id="answer-input" maxlength="1" autocomplete="off" placeholder="?" 
+                               class="relative w-full input-minimal text-center text-3xl md:text-4xl font-bold rounded-2xl py-3 uppercase shadow-sm"
+                               oninput="this.value = this.value.replace(/[^A-Za-z]/g, '').toUpperCase()">
+                    </div>
+                    <button onclick="submitAnswer()" id="confirm-btn" class="btn-primary font-bold px-6 md:px-8 rounded-2xl text-lg shadow-sm">
                         ยืนยัน
                     </button>
                 </div>
-                <div id="error-msg" class="text-red-400 text-sm mt-2 hidden" data-i18n="errEmpty">กรุณาพิมพ์ตัวอักษร 1 ตัวก่อนยืนยัน</div>
+                <div id="error-msg" class="text-rose-500 text-xs md:text-sm mt-4 font-medium hidden bg-rose-50 px-4 py-2 rounded-xl border border-rose-100 w-full text-center shadow-sm transition-all">กรุณาพิมพ์ตัวอักษร 1 ตัวก่อนยืนยัน</div>
             </div>
         </div>
     </div>
 
+    <!-- Loading Screen -->
     <div id="screen-loading" class="screen p-4">
-        <div class="flex flex-col items-center">
-            <div class="w-16 h-16 border-4 border-slate-700 border-t-cyan-500 rounded-full animate-spin mb-6"></div>
-            <h2 class="text-2xl font-bold tracking-widest animate-pulse text-white" data-i18n="loading">กำลังวิเคราะห์โปรไฟล์...</h2>
+        <div class="glass-panel p-10 md:p-12 rounded-3xl flex flex-col items-center relative overflow-hidden shadow-xl">
+            <div class="w-16 h-16 md:w-20 md:h-20 border-4 spinner-soft rounded-full animate-spin mb-6 relative z-10"></div>
+            <h2 class="text-xl md:text-2xl font-bold tracking-tight text-gray-800 relative z-10 mb-2">กำลังประมวลผล</h2>
+            <p class="text-gray-500 text-xs md:text-sm font-medium tracking-wide">การวิเคราะห์โปรไฟล์ทางปัญญา</p>
         </div>
     </div>
 
-    <div id="screen-result" class="screen p-4 overflow-y-auto pt-10">
-        <div class="glass-card rounded-2xl w-full max-w-2xl overflow-hidden mb-12 mx-auto">
-            <div class="bg-slate-800/80 p-6 text-center border-b border-slate-700 relative overflow-hidden">
-                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-500/10 to-transparent animate-[pulse_2s_ease-in-out_infinite]"></div>
-                <h2 class="text-sm uppercase tracking-widest text-cyan-400 font-semibold mb-1 relative z-10" data-i18n="resHeader">การประเมินเสร็จสิ้น</h2>
-                <div id="result-status-title" class="text-3xl font-bold text-white relative z-10">พบเป้าหมาย</div>
+    <!-- Result Screen -->
+    <div id="screen-result" class="screen p-4 overflow-y-auto pt-8 md:pt-10 pb-8">
+        <div class="glass-panel rounded-3xl w-full max-w-3xl mx-auto shadow-2xl transform transition-all duration-1000 translate-y-4 opacity-0 border-white/80" id="result-card-anim">
+            
+            <div class="bg-white/40 p-6 md:p-8 text-center border-b border-gray-100 relative overflow-hidden rounded-t-3xl">
+                <h2 class="text-xs uppercase tracking-[0.2em] text-gray-500 mb-3 font-semibold relative z-10">การประเมินเสร็จสิ้น</h2>
+                <div id="result-status-title" class="text-3xl md:text-4xl font-extrabold text-gray-800 relative z-10 tracking-tight">พบเป้าหมาย</div>
             </div>
             
-            <div class="p-8">
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                    <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700/50 text-center">
-                        <p class="text-xs text-slate-400 mb-1" data-i18n="lblTime">เวลา</p>
-                        <p id="res-time" class="text-xl font-mono text-white font-bold">0.00s</p>
+            <div class="p-6 md:p-10 bg-white/60 rounded-b-3xl">
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5 mb-10">
+                    <div class="bg-white p-4 md:p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                        <p class="text-[10px] md:text-xs uppercase text-gray-400 mb-2 font-semibold">เวลาที่ใช้</p>
+                        <p id="res-time" class="text-2xl md:text-3xl font-bold text-gray-800">0.00s</p>
                     </div>
-                    <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700/50 text-center">
-                        <p class="text-xs text-slate-400 mb-1" data-i18n="lblMissing">ตัวที่หายไป</p>
-                        <p id="res-missing" class="text-xl font-bold text-cyan-400">?</p>
+                    <div class="bg-white p-4 md:p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                        <p class="text-[10px] md:text-xs uppercase text-gray-400 mb-2 font-semibold">เป้าหมาย</p>
+                        <p id="res-missing" class="text-2xl md:text-3xl font-bold text-gray-800">?</p>
                     </div>
-                    <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700/50 text-center">
-                        <p class="text-xs text-slate-400 mb-1" data-i18n="lblAnswer">คำตอบของคุณ</p>
-                        <p id="res-answer" class="text-xl font-bold text-white">?</p>
+                    <div class="bg-white p-4 md:p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                        <p class="text-[10px] md:text-xs uppercase text-gray-400 mb-2 font-semibold">คำตอบของคุณ</p>
+                        <p id="res-answer" class="text-2xl md:text-3xl font-bold text-gray-800">?</p>
                     </div>
-                    <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700/50 text-center">
-                        <p class="text-xs text-slate-400 mb-1" data-i18n="lblGroup">กลุ่มประสิทธิภาพ</p>
-                        <p id="res-group" class="text-xl font-bold text-white">#</p>
+                    <div class="bg-white p-4 md:p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+                        <p class="text-[10px] md:text-xs uppercase text-gray-400 mb-2 font-semibold relative z-10">กลุ่มประสิทธิภาพ</p>
+                        <p id="res-group" class="text-2xl md:text-3xl font-bold text-[#A7C7E7] relative z-10">#</p>
                     </div>
                 </div>
 
-                <div id="occupation-container" class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl p-6 border border-slate-700 relative overflow-hidden">
-                    <div class="absolute top-0 right-0 p-4 opacity-10">
-                        <svg class="w-24 h-24 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>
+                <!-- Occupation Section -->
+                <div id="occupation-container" class="relative bg-gradient-to-br from-blue-50/50 to-emerald-50/50 rounded-2xl p-6 md:p-8 border border-white shadow-sm overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-6 opacity-[0.03] group-hover:opacity-[0.06] transition-opacity duration-1000">
+                        <svg class="w-32 h-32 md:w-48 md:h-48 text-[#A7C7E7]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>
                     </div>
-                    <h3 class="text-sm uppercase tracking-widest text-slate-400 mb-2" data-i18n="lblOccHeader">โปรไฟล์อาชีพที่แนะนำ</h3>
-                    <h4 id="res-occupation" class="text-3xl font-bold text-cyan-400 mb-3 drop-shadow-sm" data-i18n="lblAnalyzing">กำลังวิเคราะห์...</h4>
-                    <p id="res-desc" class="text-slate-300 leading-relaxed mb-4" data-i18n="lblWaitDesc">โปรดรอสักครู่ขณะที่เราดึงข้อมูลการจับคู่โปรไฟล์ของคุณตามความเร็วในการประมวลผลทางปัญญา...</p>
-                    <div class="flex flex-wrap gap-2 mt-4" id="res-skills-container"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="flex items-center mb-4">
+                            <div class="h-1 bg-gradient-to-r from-[#A7C7E7] to-[#96DD99] w-10 mr-4 rounded-full"></div>
+                            <h3 class="text-xs uppercase font-semibold tracking-wider text-gray-500">โปรไฟล์อาชีพที่เหมาะสม</h3>
+                        </div>
+                        <h4 id="res-occupation" class="text-2xl md:text-3xl font-bold text-gray-800 mb-4 tracking-tight">กำลังวิเคราะห์...</h4>
+                        <p id="res-desc" class="text-gray-600 text-sm md:text-base leading-relaxed mb-6 bg-white/60 p-4 rounded-xl border border-white/80 shadow-sm">กรุณารอสักครู่...</p>
+                        
+                        <div class="flex flex-wrap gap-2 md:gap-3 mt-4" id="res-skills-container"></div>
+                    </div>
                 </div>
 
-                <div class="mt-8 text-center">
-                    <button onclick="resetGameToStart()" class="px-8 py-3 rounded-xl border border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10 hover:border-cyan-400 transition-all font-semibold" data-i18n="btnTryAgain">
-                        ลองอีกครั้ง
+                <div class="mt-10 md:mt-12 text-center">
+                    <button onclick="resetGameToStart()" class="btn-minimal px-8 py-3.5 md:px-10 md:py-4 rounded-2xl font-bold text-gray-700 shadow-sm text-sm md:text-base">
+                        ทดสอบอีกครั้ง
                     </button>
                 </div>
             </div>
@@ -196,7 +372,6 @@
         // CONFIGURATION
         // ==================================================
         const CONFIG = {
-            // REPLACE WITH YOUR GOOGLE APPS SCRIPT WEB APP URL
             WEB_APP_URL: "https://script.google.com/macros/s/AKfycbyXLHGzO2YVSL_0ZxE2larxR_w65hXf7LfzLCt1Bb8Nka0kkN5rVhjw-K3jqXJ-OYKG/exec"
         };
 
@@ -244,22 +419,6 @@
             return id;
         }
 
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        function playTone(freq, type = 'sine', duration = 0.1) {
-            try {
-                if(audioCtx.state === 'suspended') audioCtx.resume();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = type;
-                osc.frequency.value = freq;
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
-                osc.stop(audioCtx.currentTime + duration);
-            } catch (e) { console.log('Audio error:', e); }
-        }
-
         function showScreen(screenName) {
             Object.values(dom.screens).forEach(s => s.classList.remove('active'));
             dom.screens[screenName].classList.add('active');
@@ -267,12 +426,10 @@
 
         function setGender(gender) {
             state.gender = gender;
-            playTone(400, 'sine', 0.1);
             showScreen('start');
         }
 
         function startGame() {
-            playTone(800, 'sine', 0.1);
             generateBoard();
             dom.input.value = "";
             dom.errorMsg.classList.add('hidden');
@@ -288,7 +445,11 @@
             if (!state.isPlaying) return;
             const now = performance.now();
             state.elapsedTime = (now - state.startTime) / 1000;
-            dom.timer.textContent = state.elapsedTime.toFixed(3) + 's';
+            
+            // Format timer
+            const timeStr = state.elapsedTime.toFixed(3);
+            dom.timer.innerHTML = timeStr + '<span class="text-lg md:text-xl text-gray-400 ml-1 font-medium">s</span>';
+            
             requestAnimationFrame(updateTimer);
         }
 
@@ -302,28 +463,55 @@
 
             dom.board.innerHTML = "";
             
+            // ตั้งค่ากระดานให้เป็นตาราง Grid 5x5 ป้องกันตัวอักษรทับกัน
+            dom.board.className = "w-full flex-grow relative overflow-hidden grid grid-cols-5 grid-rows-5 p-2 md:p-6 gap-1 md:gap-4";
+            
+            // Minimal Pastel color palette for letters
+            const pastelColors = [
+                { text: '#A7C7E7', shadow: 'rgba(167, 199, 231, 0.4)' }, // Pastel Blue
+                { text: '#96DD99', shadow: 'rgba(150, 221, 153, 0.4)' }, // Pastel Mint
+                { text: '#9CA3AF', shadow: 'rgba(156, 163, 175, 0.2)' }, // Light Gray
+                { text: '#CBD5E1', shadow: 'rgba(203, 213, 225, 0.3)' }  // Slate Gray
+            ];
+            
             displayLetters.forEach((l) => {
                 const el = document.createElement('div');
                 el.textContent = l;
-                el.className = 'absolute font-bold text-white select-none transition-transform duration-1000';
+                el.className = 'letter-entity font-bold uppercase';
                 
-                // Distortions
-                const size = Math.random() * 1.5 + 1.2; 
-                const rot = (Math.random() * 90) - 45; 
-                const opacity = Math.random() * 0.6 + 0.4;
-                const weight = Math.random() > 0.5 ? '400' : '700';
+                // Visual properties
+                const size = 2.2; // คงขนาดตัวอักษรให้เท่ากันทั้งหมด
+                const rot = (Math.random() * 60) - 30; // เอียงตัวอักษรซ้ายขวา
+                const isMirrored = Math.random() > 0.85; // โอกาสกลับด้าน 15%
+                const opacity = Math.random() * 0.4 + 0.6; 
+                const weight = Math.random() > 0.5 ? '500' : '700'; 
+                const blurAmount = Math.random() > 0.85 ? 'blur(1.5px)' : 'blur(0)'; 
                 
-                // Positioning (Keep within 5% to 90% bounds to avoid overflow)
-                const top = Math.random() * 85 + 5; 
-                const left = Math.random() * 85 + 5;
+                // สุ่มระยะขยับภายในช่องของตัวเอง เพื่อให้ดูเป็นธรรมชาติ (ไม่ตรงแหน่วเกินไป)
+                const transX = (Math.random() * 20) - 10;
+                const transY = (Math.random() * 20) - 10;
+                
+                const colorObj = pastelColors[Math.floor(Math.random() * pastelColors.length)];
+                
+                const animDelay = Math.random() * 2;
+                const animDuration = Math.random() * 3 + 5; 
                 
                 el.style.fontSize = `${size}rem`;
                 el.style.fontWeight = weight;
-                el.style.transform = `rotate(${rot}deg)`;
                 el.style.opacity = opacity;
-                el.style.top = `${top}%`;
-                el.style.left = `${left}%`;
-                el.style.textShadow = '0 2px 10px rgba(0,0,0,0.5)';
+                el.style.color = colorObj.text;
+                
+                el.style.textShadow = `0 4px 12px ${colorObj.shadow}`;
+                el.style.filter = blurAmount;
+                
+                // ส่งค่า CSS Variables ไปให้ Animation ควบคุม
+                el.style.setProperty('--rot', `${rot}deg`);
+                el.style.setProperty('--tx', `${transX}px`);
+                el.style.setProperty('--ty', `${transY}px`);
+                el.style.setProperty('--mirror', isMirrored ? 'scaleX(-1)' : '');
+                
+                // นำตัวแปรมาผสมเป็น Animation ให้ลอยอย่างเป็นธรรมชาติ
+                el.style.animation = `elegantGridFloat ${animDuration}s ease-in-out ${animDelay}s infinite`;
                 
                 dom.board.appendChild(el);
             });
@@ -333,28 +521,37 @@
             const val = dom.input.value.toUpperCase().trim();
 
             if (!val || val.length !== 1 || !/[A-Z]/.test(val)) {
-                dom.errorMsg.textContent = !val ? "กรุณาพิมพ์ตัวอักษร 1 ตัวก่อนยืนยัน" : "กรุณาพิมพ์เฉพาะตัวอักษรภาษาอังกฤษ A-Z";
+                dom.errorMsg.textContent = !val ? "กรุณาพิมพ์ตัวอักษร 1 ตัวก่อนยืนยัน" : "กรุณาพิมพ์เฉพาะตัวอักษร A-Z";
                 dom.errorMsg.classList.remove('hidden');
                 return;
             }
 
             state.isPlaying = false;
             cancelAnimationFrame(state.timerInterval);
-            playTone(300, 'square', 0.2);
             
             processResult(val);
         }
 
         function processResult(userAnswer) {
             showScreen('loading');
-
-            // Determine Group
-            if (state.elapsedTime <= 2) state.performanceGroup = 1;
-            else if (state.elapsedTime <= 5) state.performanceGroup = 2;
-            else if (state.elapsedTime <= 8) state.performanceGroup = 3;
-            else state.performanceGroup = 4;
+            
+            // Reset Result Card Animation state
+            const resultCard = document.getElementById('result-card-anim');
+            resultCard.classList.remove('translate-y-0', 'opacity-100');
+            resultCard.classList.add('translate-y-4', 'opacity-0');
 
             const isCorrect = userAnswer === state.missingLetter;
+
+            // Determine Base Time Group (1-5)
+            let baseGroup = 1;
+            if (state.elapsedTime <= 15) baseGroup = 1;
+            else if (state.elapsedTime <= 30) baseGroup = 2;
+            else if (state.elapsedTime <= 45) baseGroup = 3;
+            else if (state.elapsedTime <= 60) baseGroup = 4;
+            else baseGroup = 5;
+
+            // กำหนด Group ให้ระบบหลังบ้าน (ถูก = 1-5, ผิด = 6-10)
+            state.performanceGroup = isCorrect ? baseGroup : baseGroup + 5;
             
             // Populate UI Results
             document.getElementById('res-time').textContent = state.elapsedTime.toFixed(2) + 's';
@@ -362,10 +559,18 @@
             
             const ansEl = document.getElementById('res-answer');
             ansEl.textContent = userAnswer;
-            ansEl.className = isCorrect ? 'text-xl font-bold text-emerald-400' : 'text-xl font-bold text-red-400';
+            ansEl.className = isCorrect ? 'text-2xl md:text-3xl font-bold text-[#A7C7E7]' : 'text-2xl md:text-3xl font-bold text-rose-400';
             
-            document.getElementById('res-group').textContent = "กลุ่ม " + state.performanceGroup;
-            document.getElementById('result-status-title').textContent = isCorrect ? "พบเป้าหมาย" : "พลาดเป้าหมาย";
+            document.getElementById('res-group').textContent = "กลุ่ม " + baseGroup;
+            
+            const statusTitleEl = document.getElementById('result-status-title');
+            if(isCorrect) {
+                statusTitleEl.textContent = "พบเป้าหมาย";
+                statusTitleEl.className = "text-3xl md:text-4xl font-extrabold text-gray-800 relative z-10 tracking-tight";
+            } else {
+                statusTitleEl.textContent = "พลาดเป้าหมาย";
+                statusTitleEl.className = "text-3xl md:text-4xl font-extrabold text-rose-500 relative z-10 tracking-tight";
+            }
 
             const payload = {
                 visitorId: state.visitorId,
@@ -377,12 +582,11 @@
                 userAgent: navigator.userAgent
             };
 
-            // Reset loading state for occupation text
             document.getElementById('res-occupation').textContent = "กำลังวิเคราะห์...";
-            document.getElementById('res-desc').textContent = "โปรดรอสักครู่ขณะที่เราดึงข้อมูลการจับคู่โปรไฟล์ของคุณตามความเร็วในการประมวลผลทางปัญญา...";
+            document.getElementById('res-desc').textContent = "กำลังวิเคราะห์ข้อมูลกับฐานระบบ กรุณารอสักครู่...";
             document.getElementById('res-skills-container').innerHTML = '';
 
-            // Attempt API Call
+            // API Call logic
             if (CONFIG.WEB_APP_URL === "PASTE_GOOGLE_APPS_SCRIPT_URL_HERE") {
                 setTimeout(() => showResultData(getFallbackOccupation(state.performanceGroup)), 1500);
             } else {
@@ -417,23 +621,30 @@
                 const skills = occupationData.skills.split(',').map(s => s.trim());
                 skills.forEach(skill => {
                     const badge = document.createElement('span');
-                    badge.className = 'px-3 py-1 bg-cyan-900/50 text-cyan-300 text-xs rounded-full border border-cyan-700';
+                    // Premium minimal pill design
+                    badge.className = 'px-3 py-1.5 bg-[#96DD99]/15 text-[#2E7D32] text-xs font-semibold rounded-full border border-[#96DD99]/40 shadow-sm';
                     badge.textContent = skill;
                     skillsContainer.appendChild(badge);
                 });
             }
             
             showScreen('result');
-            playTone(600, 'triangle', 0.4);
+
+            // Trigger Result Card Entrance Animation Smoothly
+            setTimeout(() => {
+                const resultCard = document.getElementById('result-card-anim');
+                resultCard.classList.remove('translate-y-4', 'opacity-0');
+                resultCard.classList.add('translate-y-0', 'opacity-100');
+            }, 100);
         }
 
         function resetGameToStart() {
-            playTone(400, 'sine', 0.1);
             showScreen('start');
         }
 
         function getFallbackOccupation(group) {
             const fallbacks = {
+                // --- กรณีตอบถูก (กลุ่ม 1-5) ---
                 1: [
                     { name: "ผู้ควบคุมการจราจรทางอากาศ", desc: "ต้องใช้การประมวลผลทางภาพที่รวดเร็วเป็นพิเศษและการตัดสินใจในเสี้ยววินาที", skills: "สมาธิ, การสังเกต, การจัดการความเครียด" },
                     { name: "นักบินขับไล่", desc: "ต้องการความตระหนักรู้เชิงพื้นที่เป็นเลิศและเวลาตอบสนองที่รวดเร็ว", skills: "ปฏิกิริยาตอบสนอง, การประมวลผลเชิงพื้นที่" }
@@ -449,10 +660,35 @@
                 4: [
                     { name: "นักเขียนเชิงสร้างสรรค์", desc: "รูปแบบการคิดที่ไตร่ตรอง มุ่งเน้นไปที่ภาพรวมมากกว่าการสแกนอย่างรวดเร็ว", skills: "ความคิดสร้างสรรค์, จินตนาการ, การคิดเชิงลึก" },
                     { name: "นักปรัชญา", desc: "วิเคราะห์ความหมายที่แฝงอยู่มากกว่าข้อมูลผิวเผิน", skills: "การคิดเชิงวิพากษ์, การวิเคราะห์นามธรรม" }
+                ],
+                5: [
+                    { name: "ผู้เชี่ยวชาญด้านการตรวจสอบเชิงลึก", desc: "ให้ความสำคัญกับความถูกต้องแม่นยำสูงสุด แม้จะต้องใช้เวลาในการพิจารณาอย่างถี่ถ้วนเพื่อลดข้อผิดพลาด", skills: "ความรอบคอบ, การวิเคราะห์เชิงลึก, ความอดทนสูง" },
+                    { name: "นักวิจัยเชิงคุณภาพ", desc: "วิเคราะห์ข้อมูลอย่างช้าๆ แต่ละเอียดลออ มองเห็นทุกมิติของข้อมูลที่ซับซ้อน", skills: "การประเมินรอบด้าน, ความรัดกุม, การวางแผน" }
+                ],
+                // --- กรณีตอบผิด (กลุ่ม 6-10 โดยแบ่งตามช่วงเวลาเดียวกับกลุ่ม 1-5) ---
+                6: [
+                    { name: "ผู้เชี่ยวชาญด้านการรับมือวิกฤต", desc: "ตัดสินใจอย่างรวดเร็วภายใต้ความกดดัน แม้ข้อมูลจะไม่ครบถ้วน กล้าเสี่ยงและพร้อมลุย", skills: "ความกล้าตัดสินใจ, การทำงานเชิงรุก, ความยืดหยุ่น" },
+                    { name: "นักทดสอบระบบ (Stress Tester)", desc: "ชอบท้าทายระบบด้วยความรวดเร็ว มองข้ามกฎเกณฑ์เพื่อดูว่าระบบจะตอบสนองอย่างไร", skills: "การทำงานภายใต้ความกดดัน, ความคิดนอกกรอบ" }
+                ],
+                7: [
+                    { name: "นักการตลาดเชิงสร้างสรรค์", desc: "มองเห็นภาพรวมและพร้อมกระโดดข้ามกรอบเดิมๆ ไม่ยึดติดกับความถูกต้องเป๊ะๆ", skills: "ความคิดสร้างสรรค์, การมองภาพรวม, จินตนาการ" },
+                    { name: "ศิลปินแนวนามธรรม", desc: "สนใจความรู้สึกและสุนทรียภาพมากกว่าความถูกต้องเชิงตรรกะ", skills: "ความยืดหยุ่นทางความคิด, การแสดงออก" }
+                ],
+                8: [
+                    { name: "นักปรัชญาประยุกต์", desc: "มีกระบวนการคิดที่ซับซ้อนและมักจะตีความข้อมูลในมุมมองที่แตกต่างจากคนทั่วไป", skills: "การวิเคราะห์เชิงนามธรรม, การตั้งคำถาม" },
+                    { name: "นักเขียนนิยายวิทยาศาสตร์", desc: "สร้างสรรค์ความเป็นไปได้ใหม่ๆ จากข้อมูลที่มีอยู่อย่างจำกัด", skills: "จินตนาการ, การเล่าเรื่อง, การเชื่อมโยง" }
+                ],
+                9: [
+                    { name: "นักวิเคราะห์ทางเลือก", desc: "ค้นหาความหมายที่ซ่อนอยู่ มักประมวลผลตัวเลือกมากมายจนเกิดมุมมองที่แตกต่าง", skills: "การคิดเชิงวิพากษ์, มุมมองที่เป็นเอกลักษณ์" },
+                    { name: "ผู้กำกับศิลป์ (Art Director)", desc: "ใช้เวลาพิจารณาองค์ประกอบและสร้างสรรค์ผลลัพธ์ที่เน้นความรู้สึกมากกว่าความถูกต้อง", skills: "มุมมองทางศิลปะ, การตีความ" }
+                ],
+                10: [
+                    { name: "นักสำรวจโลกใหม่ (Explorer)", desc: "ปล่อยให้ความคิดล่องลอยอย่างอิสระ ไม่รีบร้อน สร้างผลลัพธ์ที่ไม่สามารถคาดเดาได้", skills: "ความเป็นอิสระ, ความอยากรู้อยากเห็น, สุนทรียภาพ" },
+                    { name: "กวีอิสระ", desc: "ซึมซับบรรยากาศและสภาพแวดล้อมมากกว่าการทำภารกิจให้ลุล่วงตามเป้าหมาย", skills: "ความลึกซึ้งทางอารมณ์, การสะท้อนความคิด" }
                 ]
             };
             const options = fallbacks[group];
-            return options[Math.floor(Math.random() * options.length)];
+            return options ? options[Math.floor(Math.random() * options.length)] : fallbacks[1][0];
         }
 
         // Init
